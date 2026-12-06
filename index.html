@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamie Smith Portfolio</title>
+<meta name="description" content="Jamie Smith: gameplay programmer and technical designer, Computer Science with Game Technology student in London.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  loud and confident, like a game's box art or a gig poster
+   IDEA   a printed poster series: one sheet per project, black and white with one signal colour
+   PICTURE real screenshots in hard black frames with offset shadows, a giant name across the top
+   COLOUR white paper, black ink, signal orange; project sheets alternate white and black
+   TYPE   Anton (condensed display, uppercase) + Schibsted Grotesk
+   LAYOUT name spans the page; projects as an index list then full-width alternating sheets */
+:root{color-scheme:light;--paper:#fff;--ink:#0d0d0d;--sig:#ff4b1f;--mute:#5b5b5b;--rule:#0d0d0d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.005em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.pad{padding-inline:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.hot{background:var(--sig)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.st::before{content:"";width:12px;height:12px;background:currentColor}
+.st.dev{color:var(--sig)}.st.live{color:#12a660}.st.done{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:58px}
+.bar .me{font-family:Anton,sans-serif;text-transform:uppercase;font-size:22px;text-decoration:none}
+.bar nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.bar nav a{padding:10px 12px;font-weight:700;text-decoration:none}
+.bar nav a:hover{background:var(--ink);color:var(--paper)}
+.bar nav a.mail{background:var(--sig);border:2px solid var(--ink);margin-left:6px;padding:7px 14px}
+.bar nav a.mail:hover{background:var(--ink)}
+</style>
+<header class="bar"><div class="in pad">
+  <a class="me" href="#top">Jamie Smith</a>
+  <nav>
+    <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a class="mail" href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding-top:clamp(20px,3vw,40px)}
+.giant{font-size:min(18vw,280px);display:inline-block;line-height:.86;margin-left:-.03em;white-space:nowrap}
+.giant span{color:var(--sig)}
+.hgrid{display:grid;align-items:start;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr) minmax(0,1fr);border-top:4px solid var(--ink);margin-top:clamp(18px,2.4vw,32px)}
+.hgrid>*{padding:22px 22px 26px 0}
+.hgrid>*+*{padding-left:22px;border-left:2px solid var(--ink)}
+.photo{position:relative}
+.photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--sig);filter:contrast(1.05)}
+.lead h2{font-size:clamp(34px,3.6vw,52px)}
+.lead p{margin:16px 0 22px;max-width:52ch}
+.lead .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.qf{margin:0;display:grid;gap:0}
+.qf div{padding:12px 0;border-bottom:2px solid var(--ink)}
+.qf div:first-child{padding-top:0}
+.qf dt{font-size:13px;font-weight:700;color:var(--mute)}
+.qf dd{margin:2px 0 0;font-family:Anton,sans-serif;text-transform:uppercase;font-size:24px;line-height:1.05}
+@media(max-width:980px){.hgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr)}.qf{grid-column:1/-1;border-left:0!important;padding-left:0!important;border-top:2px solid var(--ink);grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.qf div{border:0;padding:0}}
+@media(max-width:620px){.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid>*+*{border-left:0;padding-left:0;border-top:2px solid var(--ink)}.photo img{max-width:220px;box-shadow:6px 6px 0 var(--sig)}.qf{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section class="hero pad" id="top"><div class="wrap">
+  <h1 class="giant">Jamie <span>Smith</span></h1>
+  <div class="hgrid">
+    <div class="photo"><img src="img/headshot.jpg" alt="Jamie Smith" width="800" height="800"></div>
+    <div class="lead">
+      <h2>Gameplay programmer and technical designer</h2>
+      <p>I'm a second-year Computer Science with Game Technology student at City St George's, University of London. I build games in Unreal Engine 5, Roblox, Java and Godot, plus the occasional tool that solves a problem of my own.</p>
+      <div class="ctas"><a class="btn hot" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+    <dl class="qf">
+      <div><dt>Studying</dt><dd>BSc Computer Science with Game Technology</dd></div>
+      <div><dt>Based in</dt><dd>London, UK</dd></div>
+      <div><dt>Looking for</dt><dd>Summer 2027 internships</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+.strip{background:var(--sig);border-block:4px solid var(--ink);margin-top:clamp(20px,3vw,40px)}
+.strip .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);padding-block:clamp(18px,2.4vw,30px)}
+.strip a{display:block;text-decoration:none;border:3px solid var(--ink);background:var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.strip a:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.strip img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.strip span{display:block;padding:7px 10px;background:var(--paper);font-family:Anton,sans-serif;text-transform:uppercase;font-size:19px;border-top:3px solid var(--ink)}
+@media(max-width:720px){.strip .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="strip pad"><div class="row wrap">
+  <a href="#cobalt-close"><img src="img/kitchen-ceiling.jpg" alt=""><span>Cobalt Close</span></a>
+  <a href="#shooter"><img src="img/shoot_1.jpg" alt=""><span>Shooter</span></a>
+  <a href="#platformer"><img src="img/plat_3.jpg" alt=""><span>Platformer</span></a>
+  <a href="#wosh-maths"><img src="img/wosh_4.jpg" alt=""><span>Wosh Maths</span></a>
+</div></div>
+
+<style>
+.idx{padding-block:clamp(44px,6vw,90px) clamp(20px,3vw,40px)}
+.idx .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.idx h2{font-size:clamp(56px,9vw,130px)}
+.idx .hd p{margin:0;max-width:40ch;color:var(--mute);font-weight:500}
+.list{list-style:none;margin:0;padding:0;border-top:4px solid var(--ink)}
+.list a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 10px;border-bottom:2px solid var(--ink);text-decoration:none;transition:background .12s}
+.list a:hover{background:var(--sig)}
+.list a:hover .st.dev{color:var(--ink)}
+.list h3{font-size:clamp(28px,3.4vw,46px)}
+.list p{margin:0;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:700;padding:3px 8px;border:2px solid currentColor}
+@media(max-width:860px){.list a{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.list p,.list .tags{grid-column:1/-1}.list .st{grid-row:1;grid-column:2}}
+</style>
+<section class="idx pad" id="projects"><div class="wrap">
+  <div class="hd"><h2>Projects</h2><p>Six solo projects across Roblox, Unreal Engine 5, Java and Python. Pick one to jump to its breakdown.</p></div>
+  <ul class="list">
+    <li><a href="#cobalt-close"><h3>Cobalt Close</h3><p>Co-op horror game with a wall-crawling intruder AI.</p><div class="tags"><span>Roblox</span><span>Luau</span><span>Personal</span></div><span class="st dev">In development</span></a></li>
+    <li><a href="#shooter"><h3>Third-person shooter</h3><p>Weapons, HUD and client-server multiplayer.</p><div class="tags"><span>UE5</span><span>C++</span><span>Blueprints</span></div><span class="st done">Completed</span></a></li>
+    <li><a href="#platformer"><h3>Java platformer</h3><p>Dash movement, a level builder and 100+ sprites.</p><div class="tags"><span>Java</span><span>University</span></div><span class="st done">Completed</span></a></li>
+    <li><a href="#job-board"><h3>Early Careers board</h3><p>Automated job board for entry-level UK games and tech roles.</p><div class="tags"><span>Python</span><span>GitHub Actions</span></div><span class="st live">Live</span></a></li>
+    <li><a href="#copy-trader"><h3>Signal copy trader</h3><p>Bot that turns Telegram trade signals into sized MT5 orders.</p><div class="tags"><span>Python</span><span>Telethon</span><span>MT5</span></div><span class="st dev">In development</span></a></li>
+    <li><a href="#wosh-maths"><h3>Wosh Maths</h3><p>Educational game taken from requirements to evaluation.</p><div class="tags"><span>Game design</span><span>Coursework</span></div><span class="st done">Completed</span></a></li>
+  </ul>
+</div></section>
+
+<style>
+.sheet{--bg:var(--paper);--fg:var(--ink);--sh:var(--ink);background:var(--bg);color:var(--fg);padding-block:clamp(44px,6vw,90px);border-top:4px solid var(--ink)}
+.sheet.inv{--bg:#0d0d0d;--fg:#fff;--sh:var(--sig)}
+.sheet .title{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:4px solid var(--fg);margin-bottom:clamp(20px,3vw,36px)}
+.sheet h2{font-size:clamp(48px,7.5vw,112px)}
+.sheet .title .st{font-size:16px}
+.sheet.inv .st.done{color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,3.5vw,56px);align-items:start}
+.sheet.flip .gallery{order:2}
+.stage{position:relative;aspect-ratio:16/10;background:#0d0d0d;border:3px solid var(--fg);box-shadow:10px 10px 0 var(--sh);overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:contain}
+.stage img.cover{object-fit:cover}
+.gallery figcaption{font-size:15px;font-weight:500;padding-top:16px;min-height:3em}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 8px}
+.thumbs button{flex:0 0 auto;width:88px;height:56px;padding:0;border:3px solid var(--fg);background:#0d0d0d;cursor:pointer;opacity:.55;transition:opacity .12s}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--sig)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--fg);margin:0 0 20px}
+.spec div{padding:10px 12px;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg)}
+.spec div:nth-child(3n){border-right:0}
+.spec div:nth-last-child(-n+3){border-bottom:0}
+.spec dt{font-size:12.5px;font-weight:700;opacity:.65}
+.spec dd{margin:2px 0 0;font-weight:800;font-size:15px}
+.sheet p{margin:0 0 16px;max-width:60ch}
+.sheet h4{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;margin:22px 0 10px}
+.sheet ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.sheet li{padding-left:26px;position:relative}
+.sheet li::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;background:var(--sig)}
+.sheet li b{font-weight:800}
+.learn{margin:22px 0 0;padding:14px 16px;background:var(--sig);color:#0d0d0d;border:3px solid var(--fg);font-weight:500}
+.learn b{font-weight:800}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.sheet.inv .btn{background:#0d0d0d;color:#fff;border-color:#fff;box-shadow:4px 4px 0 var(--sig)}
+.sheet.inv .btn:hover{box-shadow:6px 6px 0 var(--sig)}
+.sheet.inv .btn.hot{background:var(--sig);color:#0d0d0d}
+.back{display:inline-block;margin-top:22px;font-weight:700;font-size:14px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.sheet.flip .gallery{order:0}}
+@media(max-width:480px){.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.spec div{border-right:2px solid var(--fg)!important;border-bottom:2px solid var(--fg)!important}.spec div:nth-child(2n){border-right:0!important}.stage{box-shadow:6px 6px 0 var(--sh)}}
+</style>
+
+<section class="sheet pad" id="cobalt-close"><div class="wrap">
+  <div class="title"><h2>Cobalt Close</h2><span class="st dev">In development</span></div>
+  <div class="cols">
+    <div class="gallery" data-set="cobalt"></div>
+    <div>
+      <dl class="spec">
+        <div><dt>Role</dt><dd>Solo developer</dd></div>
+        <div><dt>Engine</dt><dd>Roblox Studio</dd></div>
+        <div><dt>Language</dt><dd>Luau</dd></div>
+        <div><dt>Started</dt><dd>Sept 2026</dd></div>
+        <div><dt>Type</dt><dd>Personal</dd></div>
+        <div><dt>Players</dt><dd>1–5 co-op</dd></div>
+      </dl>
+      <p>A night-shift horror game. Players watch a house through seven security cameras from midnight to six, find what has changed in each room, and survive an intruder that crawls through the house.</p>
+      <h4>What I built</h4>
+      <ul>
+        <li><b>Intruder AI</b> that paths around open doors and climbs walls, ceilings and door frames as one bending body, with every pose collision-checked.</li>
+        <li><b>Procedural house:</b> the building, furniture and dressing are generated from data when the server starts.</li>
+        <li><b>Anomaly system</b> of 114 variations that only trigger out of the players' sight.</li>
+        <li><b>Server-authoritative co-op</b> with invite-code lobbies, plus rules tested outside Roblox with Lune.</li>
+      </ul>
+      <p class="learn"><b>What I learned:</b> if a rule can't be explained in one line, it doesn't go in. Playtesters found early versions too confusing, so I redesigned the game three times in two months and added a training level.</p>
+      <div class="links">
+        <a class="btn" href="https://www.tiktok.com/@cobaltclose">TikTok</a>
+        <a class="btn" href="https://www.instagram.com/cobaltclose">Instagram</a>
+        <a class="btn" href="https://www.youtube.com/@cobaltclose">YouTube</a>
+      </div>
+      <a class="back" href="#projects">↑ All projects</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sheet inv flip pad" id="shooter"><div class="wrap">
+  <div class="title"><h2>Third-person shooter</h2><span class="st done">Completed</span></div>
+  <div class="cols">
+    <div class="gallery" data-set="shooter"></div>
+    <div>
+      <dl class="spec">
+        <div><dt>Role</dt><dd>Solo developer</dd></div>
+        <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
+        <div><dt>Language</dt><dd>C++, Blueprints</dd></div>
+        <div><dt>Duration</dt><dd>About 8 months</dd></div>
+        <div><dt>Type</dt><dd>Personal</dd></div>
+        <div><dt>Players</dt><dd>Multiplayer</dd></div>
+      </dl>
+      <p>A self-directed project to learn Unreal Engine properly, from a character controller through to networked play.</p>
+      <h4>What I built</h4>
+      <ul>
+        <li><b>Weapons:</b> projectile and hitscan weapons with hitboxes and damage.</li>
+        <li><b>Presentation:</b> animation, audio, a HUD and world-space health bars.</li>
+        <li><b>Game flow:</b> menus and level transitions.</li>
+        <li><b>Multiplayer:</b> client-server logic with replicated gameplay.</li>
+      </ul>
+      <p class="learn"><b>What I learned:</b> debugging the multiplayer replication was the hardest part of the project, and it taught me the most.</p>
+      <a class="back" href="#projects">↑ All projects</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sheet pad" id="platformer"><div class="wrap">
+  <div class="title"><h2>Java platformer</h2><span class="st done">Completed</span></div>
+  <div class="cols">
+    <div class="gallery" data-set="platformer"></div>
+    <div>
+      <dl class="spec">
+        <div><dt>Role</dt><dd>Solo developer</dd></div>
+        <div><dt>Engine</dt><dd>None (own code)</dd></div>
+        <div><dt>Language</dt><dd>Java</dd></div>
+        <div><dt>Type</dt><dd>University</dd></div>
+        <div><dt>Art</dt><dd>100+ original sprites</dd></div>
+        <div><dt>Levels</dt><dd>Multiple</dd></div>
+      </dl>
+      <p>A 2D platformer in plain Java with no engine, built on my own level-building system.</p>
+      <h4>What I built</h4>
+      <ul>
+        <li><b>Movement:</b> crouching and an 8-directional dash, tuned for game feel.</li>
+        <li><b>Level pieces:</b> moving platforms, disappearing and breakable tiles, collectables and room triggers.</li>
+        <li><b>Level builder:</b> levels are laid out as data and loaded by the game, so new levels need no new code.</li>
+        <li><b>HUD</b> with a death counter and collectable tracking.</li>
+      </ul>
+      <a class="back" href="#projects">↑ All projects</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sheet inv flip pad" id="job-board"><div class="wrap">
+  <div class="title"><h2>Early Careers board</h2><span class="st live">Live</span></div>
+  <div class="cols">
+    <div class="gallery">
+      <div class="stage" style="background:var(--sig)">
+        <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+          <rect x="138" y="58" width="380" height="300" fill="#0d0d0d"/>
+          <rect x="126" y="46" width="380" height="300" fill="#fff" stroke="#0d0d0d" stroke-width="6"/>
+          <rect x="126" y="46" width="380" height="44" fill="#0d0d0d"/>
+          <rect x="146" y="62" width="12" height="12" fill="#ff4b1f"/><rect x="166" y="62" width="12" height="12" fill="#fff"/><rect x="186" y="62" width="12" height="12" fill="#fff"/>
+          <g id="jrow"><rect x="150" y="112" width="14" height="14" fill="#12a660"/><rect x="178" y="110" width="200" height="11" fill="#0d0d0d"/><rect x="178" y="126" width="120" height="8" fill="#9a9a9a"/><rect x="420" y="111" width="64" height="20" fill="none" stroke="#0d0d0d" stroke-width="3"/></g>
+          <use href="#jrow" y="54"/><use href="#jrow" y="108"/><use href="#jrow" y="162"/>
+        </svg>
+      </div>
+      <figcaption>Live and updating every four hours.</figcaption>
+    </div>
+    <div>
+      <dl class="spec">
+        <div><dt>Role</dt><dd>Solo developer</dd></div>
+        <div><dt>Stack</dt><dd>Python</dd></div>
+        <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
+        <div><dt>Launched</dt><dd>Sept 2026</dd></div>
+        <div><dt>Type</dt><dd>Personal</dd></div>
+        <div><dt>Sources</dt><dd>29 companies</dd></div>
+      </dl>
+      <p>UK Games &amp; Tech Early Careers is a free, ad-free job board for entry-level roles in UK games and the software and data jobs that lead into them. I built it for my own internship search, then released it publicly as open source.</p>
+      <h4>What I built</h4>
+      <ul>
+        <li><b>Scheduled scraper:</b> a GitHub Actions job pulls listings from applicant tracking systems (Greenhouse, Lever, Ashby and others) every four hours.</li>
+        <li><b>Filtering:</b> it reads each posting and rejects anything that asks for two or more years' experience.</li>
+        <li><b>Static site</b> with an RSS feed, no running costs, API keys, accounts or tracking.</li>
+      </ul>
+      <div class="links"><a class="btn hot" href="https://theflorbo.github.io/uk-games-early-careers">Open the site</a><a class="btn" href="https://github.com/TheFlorbo/uk-games-early-careers">Source on GitHub</a></div>
+      <a class="back" href="#projects">↑ All projects</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sheet pad" id="copy-trader"><div class="wrap">
+  <div class="title"><h2>Signal copy trader</h2><span class="st dev">In development</span></div>
+  <div class="cols">
+    <div class="gallery">
+      <div class="stage" style="background:#fff">
+        <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+          <g stroke="#0d0d0d" stroke-width="1" opacity=".12"><path d="M0 80H640M0 160H640M0 240H640M0 320H640"/></g>
+          <g id="cdl"></g>
+          <g stroke="#0d0d0d" stroke-width="3">
+            <line x1="60" y1="250" x2="60" y2="320"/><rect x="50" y="265" width="20" height="40" fill="#0d0d0d"/>
+            <line x1="100" y1="230" x2="100" y2="300"/><rect x="90" y="240" width="20" height="45" fill="#fff"/>
+            <line x1="140" y1="210" x2="140" y2="275"/><rect x="130" y="222" width="20" height="38" fill="#fff"/>
+            <line x1="180" y1="215" x2="180" y2="290"/><rect x="170" y="228" width="20" height="44" fill="#0d0d0d"/>
+            <line x1="220" y1="190" x2="220" y2="260"/><rect x="210" y="200" width="20" height="46" fill="#fff"/>
+            <line x1="260" y1="170" x2="260" y2="230"/><rect x="250" y="178" width="20" height="36" fill="#fff"/>
+            <line x1="300" y1="160" x2="300" y2="225"/><rect x="290" y="168" width="20" height="40" fill="#0d0d0d"/>
+            <line x1="340" y1="140" x2="340" y2="205"/><rect x="330" y="150" width="20" height="42" fill="#fff"/>
+            <line x1="380" y1="118" x2="380" y2="180"/><rect x="370" y="126" width="20" height="40" fill="#fff"/>
+          </g>
+          <line x1="40" y1="200" x2="600" y2="200" stroke="#ff4b1f" stroke-width="3" stroke-dasharray="10 7"/>
+          <line x1="40" y1="300" x2="600" y2="300" stroke="#0d0d0d" stroke-width="3" stroke-dasharray="4 6"/>
+          <rect x="430" y="40" width="182" height="86" fill="#0d0d0d"/>
+          <rect x="422" y="32" width="182" height="86" fill="#fff" stroke="#0d0d0d" stroke-width="4"/>
+          <rect x="438" y="50" width="70" height="12" fill="#ff4b1f"/><rect x="438" y="72" width="140" height="9" fill="#0d0d0d"/><rect x="438" y="90" width="110" height="9" fill="#0d0d0d"/>
+          <rect x="430" y="214" width="182" height="74" fill="#ff4b1f" stroke="#0d0d0d" stroke-width="4"/>
+          <rect x="446" y="232" width="90" height="12" fill="#0d0d0d"/><rect x="446" y="254" width="130" height="9" fill="#0d0d0d"/><rect x="446" y="270" width="70" height="9" fill="#0d0d0d"/>
+          <path d="M513 122V206" stroke="#0d0d0d" stroke-width="4"/><path d="M503 196L513 210L523 196" fill="none" stroke="#0d0d0d" stroke-width="4"/>
+        </svg>
+      </div>
+      <figcaption>A signal message comes in, gets parsed into a trade, and an order is sized and placed.</figcaption>
+    </div>
+    <div>
+      <dl class="spec">
+        <div><dt>Role</dt><dd>Solo developer</dd></div>
+        <div><dt>Language</dt><dd>Python</dd></div>
+        <div><dt>Libraries</dt><dd>Telethon, MetaTrader5</dd></div>
+        <div><dt>Started</dt><dd>Sept 2026</dd></div>
+        <div><dt>Type</dt><dd>Personal</dd></div>
+        <div><dt>Mode</dt><dd>Paper trading</dd></div>
+      </dl>
+      <p>An automated trading bot that reads trade signals posted in Telegram channels, turns the free-text messages into structured trades and places them on MetaTrader 5. It's currently running in paper mode, simulating every trade against live prices without placing real orders.</p>
+      <h4>What I built</h4>
+      <ul>
+        <li><b>Telegram listener</b> that streams new messages from several signal channels in real time.</li>
+        <li><b>Signal parser:</b> pattern matching that turns messy messages into a symbol, direction, entry range, stop loss and take-profits. It has no Telegram or MT5 dependency, so it can be tested on its own against sample messages.</li>
+        <li><b>Risk manager:</b> sizes each position from a risk percentage and the stop distance. It limits open trades, has a daily-loss kill switch, ignores the same signal posted in two channels, and rejects stale signals whose stop is on the wrong side of the price.</li>
+        <li><b>Paper-trading simulator:</b> keeps a virtual balance against live prices, holds limit orders until they fill or expire, and logs every closed trade to CSV for analysis.</li>
+      </ul>
+      <a class="back" href="#projects">↑ All projects</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sheet inv flip pad" id="wosh-maths"><div class="wrap">
+  <div class="title"><h2>Wosh Maths</h2><span class="st done">Completed</span></div>
+  <div class="cols">
+    <div class="gallery" data-set="wosh"></div>
+    <div>
+      <dl class="spec">
+        <div><dt>Role</dt><dd>Solo developer</dd></div>
+        <div><dt>Genre</dt><dd>Educational</dd></div>
+        <div><dt>Type</dt><dd>Coursework</dd></div>
+      </dl>
+      <p>A maths learning game where answering questions powers creature battles, taken through every stage of a real development process.</p>
+      <h4>What I did</h4>
+      <ul>
+        <li><b>Analysis:</b> surveys with potential users to gather requirements.</li>
+        <li><b>Design:</b> screens, a feature breakdown and system diagrams, planned before any code.</li>
+        <li><b>Development:</b> accounts and login, quizzes and the game itself.</li>
+        <li><b>Evaluation:</b> the finished game tested against the original requirements.</li>
+      </ul>
+      <a class="back" href="#projects">↑ All projects</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.skills{background:#0d0d0d;color:#fff;padding-block:clamp(44px,6vw,90px);border-top:4px solid var(--ink)}
+.skills h2{font-size:clamp(56px,9vw,130px);margin-bottom:clamp(20px,3vw,36px)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:4px solid #fff}
+.sk>div{padding:20px 22px 6px 0}
+.sk>div+div{padding-left:22px;border-left:2px solid #fff}
+.sk h3{font-size:34px;color:var(--sig);margin-bottom:14px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{font-weight:700;padding:6px 11px;border:2px solid #fff}
+@media(max-width:760px){.sk{grid-template-columns:minmax(0,1fr)}.sk>div+div{border-left:0;padding-left:0;border-top:2px solid #fff}}
+</style>
+<section class="skills pad" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="sk">
+    <div><h3>Languages</h3><ul><li>C++</li><li>Java</li><li>Python</li><li>Luau</li><li>GDScript</li><li>Blueprints</li></ul></div>
+    <div><h3>Engines</h3><ul><li>Unreal Engine 5</li><li>Roblox Studio</li><li>Godot</li><li>Unity</li></ul></div>
+    <div><h3>Tools</h3><ul><li>Git and GitHub</li><li>GitHub Actions</li><li>Blender</li><li>Rojo and Lune</li><li>UML (Visual Paradigm)</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.about{padding-block:clamp(44px,6vw,90px);border-top:4px solid var(--ink)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(22px,4vw,60px)}
+.about h2{font-size:clamp(56px,9vw,130px)}
+.about p{margin:0 0 16px;max-width:62ch;font-size:18px}
+.want{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.want span{font-weight:800;padding:8px 14px;background:var(--sig);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about pad" id="about"><div class="wrap">
+  <h2>About me</h2>
+  <div>
+    <p>I like the systems side of games most: how an enemy decides where to go, how a rule feels to someone playing for the first time, and how to keep everything in sync across a network. I started out in Godot, moved to Unreal Engine 5 for C++ and multiplayer, and I'm now building my first Roblox game. Alongside games, I enjoy building small tools that automate something tedious.</p>
+    <p>I playtest early and I'm not precious about throwing out a design that isn't working. Away from the screen I'm a self-taught drummer and I go bouldering.</p>
+    <p style="margin-bottom:8px;font-weight:700">I'm looking for summer 2027 internships in:</p>
+    <div class="want"><span>Gameplay programming</span><span>Unreal Engine programming</span><span>Technical design</span><span>Software development</span></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--sig);border-top:4px solid var(--ink);padding-block:clamp(44px,6vw,90px)}
+.contact h2{font-size:clamp(56px,11vw,170px)}
+.contact .mail{display:inline-block;margin:18px 0 6px;font-size:clamp(20px,3vw,38px);font-weight:800;overflow-wrap:anywhere;text-decoration-thickness:3px;text-underline-offset:6px}
+.contact .where{margin:0 0 28px;font-weight:700}
+.soc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.soc a{flex-direction:column;align-items:flex-start;padding:12px 14px;min-height:0;gap:0}
+.soc small{font-weight:500;font-size:13px}
+footer{background:#0d0d0d;color:#fff;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px;font-size:14px;font-weight:500}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--sig)}
+@media(max-width:900px){.soc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.soc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="contact pad" id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <a class="mail" href="mailto:jamie.smith020407@gmail.com">jamie.smith020407@gmail.com</a>
+  <p class="where">London, England</p>
+  <div class="soc">
+    <a class="btn" href="https://www.linkedin.com/in/jamie-smith-902b0a287">LinkedIn<small>Jamie Smith</small></a>
+    <a class="btn" href="https://github.com/TheFlorbo">GitHub<small>TheFlorbo</small></a>
+    <a class="btn" href="https://youtube.com/@theflorbo">YouTube<small>@theflorbo</small></a>
+    <a class="btn" href="https://www.instagram.com/jamie._.flrb">Instagram<small>@jamie._.flrb</small></a>
+    <a class="btn" href="https://www.tiktok.com/@jam_florbo">TikTok<small>@jam_florbo</small></a>
+  </div>
+</div></section>
+<footer class="pad"><span>© 2026 Jamie Smith</span><nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav></footer>
+
+<script>
+{
+  const sets={
+    cobalt:[
+      ['img/hero.jpg','The intruder watching from behind the kitchen door.',1],
+      ['img/kitchen-ceiling.jpg','Folded up above a doorway, waiting.',1],
+      ['img/doorway.gif','Mid-chase: swinging under a door frame onto the next ceiling.',1],
+      ['img/kitchen-walk.jpg','Crawling between rooms, pathing around the open door.',1],
+      ['img/bedroom.jpg','The bedroom. Every prop is built from parts in code.',1]
+    ],
+    shooter:[
+      ['img/shoot_1.jpg','Player character with a world-space health bar.',1],
+      ['img/shoot_0.jpg','Greybox arena with targets for testing weapons.',1],
+      ['img/shoot_3.jpg','Greyboxed level layout.',1],
+      ['img/shoot_2.jpg','The combat character Blueprint: components and functions such as fire, reload, sprint and respawn.',0]
+    ],
+    platformer:[
+      ['img/plat_3.jpg','Climbing a tower over the city.',1],
+      ['img/plat_0.jpg','The dash tutorial at the start of a level.',1],
+      ['img/plat_1.jpg','Dashing between platforms, with the death counter and collectables in the HUD.',1],
+      ['img/plat_4.jpg','Level data for the custom level builder.',0],
+      ['img/plat_2.jpg','Project structure: levels, tiles, player controller, collision handler and spawn manager.',0]
+    ],
+    wosh:[
+      ['img/wosh_4.jpg','Battle screen design, annotated with layout rules.',0],
+      ['img/wosh_0.jpg','Login and registration.',0],
+      ['img/wosh_1.jpg','A quiz question.',0],
+      ['img/wosh_3.jpg','Feature breakdown from the design stage.',0],
+      ['img/wosh_2.jpg','System diagram: users, data and reports.',0]
+    ]
+  };
+  const giant=document.querySelector('.giant'),gw=giant.parentElement;
+  const fit=()=>{giant.style.fontSize='100px';const r=gw.clientWidth/giant.getBoundingClientRect().width;giant.style.fontSize=Math.min(100*r*0.995,300)+'px'};
+  fit();(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);
+  const ro=new ResizeObserver(fit);ro.observe(gw);
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  for(const g of document.querySelectorAll('.gallery[data-set]')){
+    const set=sets[g.dataset.set];
+    g.innerHTML=`<div class="stage"><img alt=""></div><figcaption></figcaption><div class="thumbs">${set.map((s,i)=>`<button type="button" aria-label="Show image ${i+1}: ${esc(s[1])}"><img src="${s[0]}" alt="" loading="lazy"></button>`).join('')}</div>`;
+    const img=g.querySelector('.stage img'),cap=g.querySelector('figcaption'),btns=[...g.querySelectorAll('.thumbs button')];
+    const show=i=>{const s=set[i];img.src=s[0];img.alt=s[1];img.className=s[2]?'cover':'';cap.textContent=s[1];btns.forEach((b,j)=>b.setAttribute('aria-current',j===i))};
+    btns.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+    show(0);
+  }
+}
+</script>
+</body>
+</html>
